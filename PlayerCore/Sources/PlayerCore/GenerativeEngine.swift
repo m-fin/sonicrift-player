@@ -39,7 +39,7 @@ public enum GenerativePreset: String, CaseIterable, Codable, Sendable, Identifia
         }
     }
 
-    var defaultTempo: Double {
+    public var defaultTempo: Double {
         switch self {
         case .deepFocus: return 72
         case .warmDrift: return 66
