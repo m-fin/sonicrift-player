@@ -6,7 +6,7 @@ import sample from './sample-manifest.json' with { type: 'json' };
 
 function track(partial: Partial<Track> & Pick<Track, 'id' | 'title'>): Track {
   return {
-    artist: 'sonicrift',
+    artist: 'Matthew Finley',
     permalink: partial.permalink ?? `https://soundcloud.com/sonicrift/${partial.id}`,
     sourceId: 'test',
     placeholder: false,
@@ -83,6 +83,6 @@ test('catalog loads pluggable sources and marks the new drop', async () => {
   assert.equal(titles.some((title) => title.includes('Stolen')), false);
   assert.ok(titles.every((title) => !title.startsWith('PLACEHOLDER') || catalog.tracks.find((item) => item.title === title)?.placeholder));
   assert.deepEqual(catalog.newDropIds, []);
-  assert.equal(catalog.profile.author_name, 'sonicrift');
+  assert.equal(catalog.profile.author_name, 'Matthew Finley');
   assert.equal(catalog.errors.length, 0);
 });

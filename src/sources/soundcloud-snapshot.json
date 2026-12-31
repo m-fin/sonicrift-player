@@ -1,9 +1,9 @@
 {
   "capturedAt": "2026-11-14",
-  "note": "Public metadata snapshot of sonicrift's own tracks from the official SoundCloud RSS feed. Audio files are not included. Third-party audio that appeared in the feed is omitted. The app requests the live feed first and uses this snapshot only when that request fails.",
+  "note": "Public metadata snapshot of Matthew Finley's own tracks from the official SoundCloud RSS feed. Audio files are not included. Third-party audio that appeared in the feed is omitted. The app requests the live feed first and uses this snapshot only when that request fails.",
   "profile": {
-    "title": "sonicrift",
-    "author_name": "sonicrift",
+    "title": "Matthew Finley",
+    "author_name": "Matthew Finley",
     "author_url": "https://soundcloud.com/sonicrift",
     "thumbnail_url": "https://i1.sndcdn.com/avatars-MkTjxoD8hBhzamSL-i0lQZw-t500x500.jpg",
     "description": ""

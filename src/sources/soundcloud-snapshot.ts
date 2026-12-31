@@ -17,7 +17,7 @@ export function loadSoundCloudSnapshot(): SoundCloudFallback {
       (track): Track => ({
         id: `soundcloud:${track.id}`,
         title: track.title,
-        artist: 'sonicrift',
+        artist: 'Matthew Finley',
         permalink: track.permalink,
         description: track.description,
         artworkUrl: track.artworkUrl,

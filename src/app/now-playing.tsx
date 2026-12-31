@@ -91,7 +91,7 @@ export default function NowPlayingScreen() {
           <Text style={styles.title} numberOfLines={2}>
             {current.title}
           </Text>
-          <Text style={styles.artist}>sonicrift</Text>
+          <Text style={styles.artist}>Matthew Finley</Text>
         </View>
 
         {showStreamHelp ? (

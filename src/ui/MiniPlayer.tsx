@@ -23,7 +23,7 @@ export function MiniPlayer() {
           style={styles.art}
         />
         <View style={styles.copy}>
-          <Text style={styles.kicker}>{current.placeholder ? 'placeholder' : 'sonicrift'}</Text>
+          <Text style={styles.kicker}>{current.placeholder ? 'placeholder' : 'Matthew Finley'}</Text>
           <Text style={styles.title} numberOfLines={1}>
             {current.title}
           </Text>

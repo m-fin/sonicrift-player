@@ -3,7 +3,9 @@ import Foundation
 public enum CatalogEndpoints {
     /// Public JSON manifest of released tracks. Override it in the app when the file lives somewhere else.
     public static let defaultManifestURL = URL(string: "https://matthewfinley.org/music/manifest.json")!
-    /// Historical public catalog profile. The path is the account slug the feed is published under.
+    /// Public artist site shown in About. The standing public name is Matthew Finley.
+    public static let publicSiteURL = URL(string: "https://matthewfinley.org")!
+    /// Historical catalog feed profile. The path is the account slug the feed is still published under, not a public brand.
     public static let soundCloudProfileURL = URL(string: "https://soundcloud.com/sonicrift")!
 
     public static func oEmbedURL(for profile: URL = soundCloudProfileURL) -> URL? {

@@ -88,8 +88,8 @@ test('lock screen artwork is a URL string or left off', () => {
     }),
     {
       title: 'Bionic Body',
-      artist: 'sonicrift',
-      albumTitle: 'sonicrift',
+      artist: 'Matthew Finley',
+      albumTitle: 'Matthew Finley',
       artworkUrl: 'https://i1.sndcdn.com/artworks-example.jpg',
     },
   );
@@ -102,7 +102,7 @@ test('lock screen artwork is a URL string or left off', () => {
     }),
     {
       title: 'PLACEHOLDER — rift tone',
-      artist: 'sonicrift',
+      artist: 'Matthew Finley',
       albumTitle: 'placeholder',
     },
   );
@@ -113,7 +113,7 @@ test('lock screen artwork is a URL string or left off', () => {
       artworkUrl: 'not a url',
       fallbackArtworkUrl: 'https://i1.sndcdn.com/avatars.jpg',
     }).title,
-    'sonicrift',
+    'Matthew Finley',
   );
   assert.equal(
     nowPlayingMetadata({

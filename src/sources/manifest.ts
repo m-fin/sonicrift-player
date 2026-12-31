@@ -24,8 +24,8 @@ export function parseManifest(value: unknown): ManifestFile {
     throw new Error('Track manifest must be a JSON object.');
   }
   const record = value as Record<string, unknown>;
-  if (record.schema !== 'sonicrift.tracks/v1') {
-    throw new Error('Track manifest schema must be sonicrift.tracks/v1.');
+  if (record.schema !== 'matthewfinley.tracks/v1' && record.schema !== 'sonicrift.tracks/v1') {
+    throw new Error('Track manifest schema must be matthewfinley.tracks/v1.');
   }
   if (!Array.isArray(record.tracks)) {
     throw new Error('Track manifest is missing tracks.');
@@ -44,7 +44,7 @@ export function parseManifest(value: unknown): ManifestFile {
     return {
       id: track.id,
       title: track.title,
-      artist: typeof track.artist === 'string' ? track.artist : 'sonicrift',
+      artist: typeof track.artist === 'string' ? track.artist : 'Matthew Finley',
       placeholder: track.placeholder,
       audioUrl: typeof track.audioUrl === 'string' ? track.audioUrl : undefined,
       soundcloudUrl: typeof track.soundcloudUrl === 'string' ? track.soundcloudUrl : undefined,
@@ -57,7 +57,7 @@ export function parseManifest(value: unknown): ManifestFile {
     } satisfies ManifestEntry;
   });
   return {
-    schema: 'sonicrift.tracks/v1',
+    schema: 'matthewfinley.tracks/v1',
     note: typeof record.note === 'string' ? record.note : undefined,
     tracks,
   };

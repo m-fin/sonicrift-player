@@ -59,11 +59,11 @@ export function nowPlayingMetadata(input: {
   fallbackArtworkUrl?: unknown;
 }): { title: string; artist: string; albumTitle: string; artworkUrl?: string } {
   const artwork = playlistAudioSource(input.artworkUrl) ?? playlistAudioSource(input.fallbackArtworkUrl);
-  const title = typeof input.title === 'string' && input.title.trim() ? input.title : 'sonicrift';
+  const title = typeof input.title === 'string' && input.title.trim() ? input.title : 'Matthew Finley';
   const metadata: { title: string; artist: string; albumTitle: string; artworkUrl?: string } = {
     title,
-    artist: 'sonicrift',
-    albumTitle: input.placeholder ? 'placeholder' : 'sonicrift',
+    artist: 'Matthew Finley',
+    albumTitle: input.placeholder ? 'placeholder' : 'Matthew Finley',
   };
   if (artwork) metadata.artworkUrl = artwork.uri;
   return metadata;

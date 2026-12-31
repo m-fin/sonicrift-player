@@ -29,7 +29,7 @@ export default function HomeScreen() {
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.eyebrow}>frog finley</Text>
-        <Text style={styles.wordmark}>sonicrift</Text>
+        <Text style={styles.wordmark}>Matthew Finley</Text>
         <Text style={styles.lede}>public tracks, played in the dark.</Text>
 
         {loading ? <Text style={styles.notice}>tuning the rift…</Text> : null}
@@ -66,7 +66,7 @@ export default function HomeScreen() {
               <Text style={styles.dropTitle} numberOfLines={2}>
                 {featured.title}
               </Text>
-              <Text style={styles.dropMeta}>sonicrift  ·  {formatDuration(featured.durationMs)}</Text>
+              <Text style={styles.dropMeta}>Matthew Finley  ·  {formatDuration(featured.durationMs)}</Text>
             </View>
           </Pressable>
         ) : (
@@ -85,7 +85,7 @@ export default function HomeScreen() {
 
         <Text style={styles.section}>sample tones</Text>
         <Text style={styles.placeholderNote}>
-          PLACEHOLDER. Original tones bundled with the app so the player works offline. Not sonicrift releases. Not third-party audio.
+          PLACEHOLDER. Original tones bundled with the app so the player works offline. Not published releases. Not third-party audio.
         </Text>
         {placeholders.map((track) => (
           <TrackRow

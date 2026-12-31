@@ -42,12 +42,28 @@ export type Catalog = {
 
 const PROFILE_URL = 'https://soundcloud.com/sonicrift';
 
+/** Map an empty credit or the historical project credit to the public artist name. */
+export function normalizeArtist(raw?: string): string {
+  const trimmed = (raw ?? '').trim();
+  if (!trimmed || /^sonicrift$/i.test(trimmed)) return 'Matthew Finley';
+  return trimmed;
+}
+
+function normalizeProfile(profile: OEmbedPayload): OEmbedPayload {
+  return {
+    ...profile,
+    title: normalizeArtist(profile.title),
+    author_name: profile.author_name ? normalizeArtist(profile.author_name) : profile.author_name,
+  };
+}
+
+
 export function manifestEntryToTrack(entry: ManifestEntry): Track {
   const playback = playbackFromManifest(entry);
   return {
     id: `manifest:${entry.id}`,
     title: entry.title,
-    artist: entry.artist || 'sonicrift',
+    artist: normalizeArtist(entry.artist),
     permalink: entry.permalink || entry.soundcloudUrl || PROFILE_URL,
     description: entry.note,
     artworkUrl: entry.artworkUrl,
@@ -97,7 +113,7 @@ export async function loadSoundCloudTracks(
   profileUrl = PROFILE_URL,
 ): Promise<{ tracks: Track[]; profile: OEmbedPayload }> {
   const oembedUrl = `https://soundcloud.com/oembed?format=json&url=${encodeURIComponent(profileUrl)}`;
-  const profile = readOEmbed(JSON.parse(await fetchText(oembedUrl)) as unknown);
+  const profile = normalizeProfile(readOEmbed(JSON.parse(await fetchText(oembedUrl)) as unknown));
   const userId = userIdFromWidgetHtml(profile.html ?? '');
   if (!userId) {
     throw new Error('SoundCloud oEmbed did not include a user id, so the public RSS feed is unavailable.');
@@ -114,7 +130,7 @@ export async function loadSoundCloudTracks(
       tracks.push({
         id: `soundcloud:${item.id}`,
         title: item.title,
-        artist: 'sonicrift',
+        artist: 'Matthew Finley',
         permalink: item.permalink,
         description: item.description,
         artworkUrl: item.artworkUrl,
@@ -156,7 +172,7 @@ export async function loadCatalog(input: {
       }
     }),
   );
-  let profile: OEmbedPayload = { title: 'sonicrift', author_url: input.profileUrl ?? PROFILE_URL };
+  let profile: OEmbedPayload = { title: 'Matthew Finley', author_url: input.profileUrl ?? PROFILE_URL };
   try {
     const soundcloud = await loadSoundCloudTracks(input.fetchText, input.profileUrl);
     profile = soundcloud.profile;

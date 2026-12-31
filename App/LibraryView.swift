@@ -141,8 +141,8 @@ struct LibraryView: View {
             Text("Matthew Finley writes electronic pieces and long ambient loops, often made with code. Original demos are on this iPhone, and the public catalog fills in when a connection is available.")
                 .font(.footnote)
                 .foregroundStyle(Studio.muted)
-            Link(destination: CatalogEndpoints.soundCloudProfileURL) {
-                Label("SoundCloud", systemImage: "arrow.up.right")
+            Link(destination: CatalogEndpoints.publicSiteURL) {
+                Label("matthewfinley.org", systemImage: "arrow.up.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Studio.amber)
             }

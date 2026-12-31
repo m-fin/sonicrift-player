@@ -18,10 +18,10 @@ export default function ArtistScreen() {
     <Screen>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          {portrait ? <Image source={{ uri: portrait }} style={styles.portrait} accessibilityLabel="sonicrift" /> : <View style={styles.portrait} />}
+          {portrait ? <Image source={{ uri: portrait }} style={styles.portrait} accessibilityLabel="Matthew Finley" /> : <View style={styles.portrait} />}
           <View style={styles.identity}>
             <Text style={styles.kicker}>artist</Text>
-            <Text style={styles.name}>sonicrift</Text>
+            <Text style={styles.name}>Matthew Finley</Text>
           </View>
         </View>
         {artistParagraphs.map((paragraph) => (

@@ -29,7 +29,7 @@ export function TrackRow({
           {track.title}
         </Text>
         <Text style={styles.meta} numberOfLines={1}>
-          {track.placeholder ? 'placeholder tone' : 'sonicrift'}
+          {track.placeholder ? 'placeholder tone' : 'Matthew Finley'}
           {'  ·  '}
           {formatDuration(track.durationMs)}
         </Text>

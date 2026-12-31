@@ -13,6 +13,7 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: "5L6NK453V3"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 packages:
@@ -28,6 +29,9 @@ targets:
         excludes:
           - Info.plist
           - "*.entitlements"
+          - PrivacyInfo.xcprivacy
+      - path: App/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: PlayerCore
         product: PlayerCore
@@ -36,6 +40,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.matthewfinley.musicplayer
+        DEVELOPMENT_TEAM: "5L6NK453V3"
+        INFOPLIST_KEY_CFBundleDisplayName: "Finley Music"
         PRODUCT_NAME: MatthewFinleyMusicPlayer
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -56,6 +62,9 @@ targets:
         excludes:
           - Info.plist
           - "*.entitlements"
+          - PrivacyInfo.xcprivacy
+      - path: Widgets/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: PlayerCore
         product: PlayerCore
@@ -64,6 +73,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.matthewfinley.musicplayer.widgets
+        DEVELOPMENT_TEAM: "5L6NK453V3"
         PRODUCT_NAME: MusicWidgets
         INFOPLIST_FILE: Widgets/Info.plist
         GENERATE_INFOPLIST_FILE: NO

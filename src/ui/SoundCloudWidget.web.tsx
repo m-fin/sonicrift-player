@@ -16,7 +16,7 @@ export function SoundCloudWidget({
   return (
     <View style={[styles.frame, { height }]}>
       {createElement('iframe', {
-        title: 'sonicrift on SoundCloud',
+        title: 'Matthew Finley on SoundCloud',
         src: widgetSrc(pageUrl, autoplay),
         width: '100%',
         height: '100%',
